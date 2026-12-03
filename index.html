@@ -782,37 +782,6 @@ $112px 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
 .countdown-empty { font-size: 0.82rem; color: var(--muted); text-align: center; padding: 10px 0; }
 
 /* ==============================
-   今日の名言
-============================== */
-.quote-card {
-  width: 100%; background: var(--surface);
-  border-radius: 20px; padding: 18px 22px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-  display: flex; flex-direction: column; gap: 10px;
-  position: relative;
-}
-.quote-mark {
-  font-size: 3rem; line-height: 0.8;
-  color: var(--accent); opacity: 0.18;
-  font-family: Georgia, serif;
-  position: absolute; top: 12px; left: 16px;
-}
-.quote-text {
-  font-size: 0.92rem; font-weight: 600; color: var(--text);
-  line-height: 1.65; padding-left: 8px;
-  font-style: italic;
-}
-.quote-author {
-  font-size: 0.75rem; color: var(--muted); text-align: right; font-weight: 600;
-}
-.quote-refresh-btn {
-  align-self: flex-end; background: none; border: 1px solid var(--border);
-  color: var(--muted); font-size: 0.72rem; cursor: pointer;
-  padding: 4px 10px; border-radius: 6px; transition: background 0.15s;
-}
-.quote-refresh-btn:hover { background: var(--pill-bg); color: var(--accent); }
-
-/* ==============================
    時間割編集
 ============================== */
 .timetable-edit-btn {
@@ -1986,14 +1955,6 @@ mark.search-hl {
         </div>
       </div>
 
-      <!-- 今日の名言 -->
-      <div class="quote-card">
-        <div class="quote-mark">"</div>
-        <p class="quote-text" id="quote-text">読み込み中...</p>
-        <div class="quote-author" id="quote-author">— —</div>
-        <button class="quote-refresh-btn" id="quote-refresh-btn">🔄 次の名言</button>
-      </div>
-
       <!-- テストカウントダウン -->
       <div class="countdown-card">
         <h2 class="col-title" style="margin-bottom:0;">📆 テストまでのカウントダウン</h2>
@@ -2009,7 +1970,7 @@ mark.search-hl {
       </div>
 
       <!-- 今日の合計集中時間バナー -->
-      <div class="today-study-banner">
+      <div class="today-study-banner" style="grid-column:1/-1;">
         <div class="today-study-icon">🎯</div>
         <div class="today-study-info">
           <div class="today-study-label">今日の合計集中時間</div>
@@ -2017,90 +1978,101 @@ mark.search-hl {
         </div>
       </div>
 
-      <!-- タイマー本体カード -->
-      <div class="timer-card">
-        <div id="timer-mode-label" class="timer-mode-label">作業</div>
-        <div id="timer-time" class="timer-display">25:00</div>
-        <div class="timer-prog-wrap">
-          <div id="timer-prog-bar" class="timer-prog-bar" style="width:100%;"></div>
-        </div>
-      </div>
+      <!-- 左カラム：タイマー操作 -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
 
-      <!-- プリセット時間 -->
-      <div class="preset-btns">
-        <button class="preset-btn active-preset" data-min="25">25分（作業）</button>
-        <button class="preset-btn" data-min="5">5分（休憩）</button>
-        <button class="preset-btn" data-min="15">15分（長休憩）</button>
-      </div>
-
-      <!-- 自由入力 -->
-      <div class="custom-row">
-        <label for="custom-min">自由入力：</label>
-        <input id="custom-min" type="number" min="1" max="180" value="30">
-        <span>分</span>
-        <button id="custom-set-btn" class="small-btn">セット</button>
-      </div>
-
-      <!-- 操作ボタン -->
-      <div class="timer-controls">
-        <button id="timer-start" class="ctrl-btn start-btn">▶ スタート</button>
-        <button id="timer-pause" class="ctrl-btn pause-btn" disabled>⏸ 一時停止</button>
-        <button id="timer-reset" class="ctrl-btn reset-btn">↺ リセット</button>
-      </div>
-
-      <!-- 学習グラフ -->
-      <div class="study-graph-card">
-        <div class="graph-header">
-          <h2 class="col-title" style="margin-bottom:0;">📊 学習グラフ</h2>
-          <div class="graph-toggle-btns">
-            <button id="graph-week-btn" class="graph-toggle active-graph-toggle">今週</button>
-            <button id="graph-month-btn" class="graph-toggle">今月</button>
+        <!-- タイマー本体カード -->
+        <div class="timer-card">
+          <div id="timer-mode-label" class="timer-mode-label">作業</div>
+          <div id="timer-time" class="timer-display">25:00</div>
+          <div class="timer-prog-wrap">
+            <div id="timer-prog-bar" class="timer-prog-bar" style="width:100%;"></div>
           </div>
         </div>
-        <div class="graph-canvas-wrap">
-          <canvas id="study-chart"></canvas>
+
+        <!-- プリセット時間 -->
+        <div class="preset-btns">
+          <button class="preset-btn active-preset" data-min="25">25分（作業）</button>
+          <button class="preset-btn" data-min="5">5分（休憩）</button>
+          <button class="preset-btn" data-min="15">15分（長休憩）</button>
         </div>
+
+        <!-- 自由入力 -->
+        <div class="custom-row">
+          <label for="custom-min">自由入力：</label>
+          <input id="custom-min" type="number" min="1" max="180" value="30">
+          <span>分</span>
+          <button id="custom-set-btn" class="small-btn">セット</button>
+        </div>
+
+        <!-- 操作ボタン -->
+        <div class="timer-controls">
+          <button id="timer-start" class="ctrl-btn start-btn">▶ スタート</button>
+          <button id="timer-pause" class="ctrl-btn pause-btn" disabled>⏸ 一時停止</button>
+          <button id="timer-reset" class="ctrl-btn reset-btn">↺ リセット</button>
+        </div>
+
       </div>
 
-      <!-- 学習アナリティクス -->
-      <div class="analytics-card">        <h2 class="col-title" style="margin-bottom:0;">📈 学習アナリティクス</h2>
+      <!-- 右カラム：グラフ＋アナリティクス -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
 
-        <!-- 週間目標プログレス -->
-        <div class="goal-section">
-          <div class="goal-header">
-            <span class="goal-label">📅 週間学習目標</span>
-            <div class="goal-edit-row">
-              <input id="goal-hours-input" type="number" min="1" max="100" value="10">
-              <span>時間</span>
-              <button class="goal-set-btn" id="goal-set-btn">セット</button>
+        <!-- 学習グラフ -->
+        <div class="study-graph-card">
+          <div class="graph-header">
+            <h2 class="col-title" style="margin-bottom:0;">📊 学習グラフ</h2>
+            <div class="graph-toggle-btns">
+              <button id="graph-week-btn" class="graph-toggle active-graph-toggle">今週</button>
+              <button id="graph-month-btn" class="graph-toggle">今月</button>
             </div>
           </div>
-          <div class="goal-progress-nums">
-            <span><span id="goal-current-val" class="goal-current-val">0</span>
-              <span style="font-size:0.75rem;color:var(--muted);"> / <span id="goal-target-val">10</span>時間</span>
-            </span>
-            <span class="goal-pct" id="goal-pct">0%</span>
-          </div>
-          <div class="goal-bar-track">
-            <div class="goal-bar-fill" id="goal-bar-fill"></div>
+          <div class="graph-canvas-wrap">
+            <canvas id="study-chart"></canvas>
           </div>
         </div>
 
-        <!-- 教科別円グラフ -->
-        <div class="pie-section">
-          <span class="goal-label">🥧 今週の教科別学習時間</span>
-          <div id="pie-chart-area">
-            <p class="analytics-empty" id="pie-empty">今週の記録がありません</p>
-            <div class="pie-canvas-wrap" id="pie-canvas-wrap" style="display:none;">
-              <canvas id="subject-pie-chart"></canvas>
-              <div class="pie-center-label">
-                <span class="pie-center-val" id="pie-center-val">0</span>
-                <span class="pie-center-unit">分</span>
+        <!-- 学習アナリティクス -->
+        <div class="analytics-card">
+          <h2 class="col-title" style="margin-bottom:0;">📈 学習アナリティクス</h2>
+
+          <!-- 週間目標プログレス -->
+          <div class="goal-section">
+            <div class="goal-header">
+              <span class="goal-label">📅 週間学習目標</span>
+              <div class="goal-edit-row">
+                <input id="goal-hours-input" type="number" min="1" max="100" value="10">
+                <span>時間</span>
+                <button class="goal-set-btn" id="goal-set-btn">セット</button>
               </div>
             </div>
-            <div class="pie-legend" id="pie-legend"></div>
+            <div class="goal-progress-nums">
+              <span><span id="goal-current-val" class="goal-current-val">0</span>
+                <span style="font-size:0.75rem;color:var(--muted);"> / <span id="goal-target-val">10</span>時間</span>
+              </span>
+              <span class="goal-pct" id="goal-pct">0%</span>
+            </div>
+            <div class="goal-bar-track">
+              <div class="goal-bar-fill" id="goal-bar-fill"></div>
+            </div>
+          </div>
+
+          <!-- 教科別円グラフ -->
+          <div class="pie-section">
+            <span class="goal-label">🥧 今週の教科別学習時間</span>
+            <div id="pie-chart-area">
+              <p class="analytics-empty" id="pie-empty">今週の記録がありません</p>
+              <div class="pie-canvas-wrap" id="pie-canvas-wrap" style="display:none;">
+                <canvas id="subject-pie-chart"></canvas>
+                <div class="pie-center-label">
+                  <span class="pie-center-val" id="pie-center-val">0</span>
+                  <span class="pie-center-unit">分</span>
+                </div>
+              </div>
+              <div class="pie-legend" id="pie-legend"></div>
+            </div>
           </div>
         </div>
+
       </div>
 
     </div>
@@ -2784,8 +2756,6 @@ document.addEventListener('DOMContentLoaded', function () {
   updateXPDisplay();    // 経験値・レベル
   renderMissions();     // デイリーミッション
   initCountdown();      // テストカウントダウン
-  initQuote();          // 今日の名言
-  initTimetableEdit();  // 時間割編集
   initGrade();          // 成績記録
   initRoulette();       // ルーレット
   initWeeklyReport();   // 週間レポート
@@ -4539,7 +4509,7 @@ function initRoulette(){
       drawRoulette(current*Math.PI/180);
       if(progress<1){requestAnimationFrame(animate);}
       else{rouletteAngle=stopAngle%360;rouletteSpinning=false;btn.disabled=false;
-        var normalized=((360-(rouletteAngle%360))+90)%360;
+        var normalized=((360-(rouletteAngle%360)))%360;
         var idx=Math.floor(normalized/sliceDeg)%n;haptic(40);
         var resEl=document.getElementById('roulette-result');
         if(resEl){resEl.textContent='🎯 '+items[idx]+' に決まり！';}addXP(5);}
@@ -4769,42 +4739,6 @@ function initCountdown() {
 }
 
 // ── 今日の名言 ──
-var QUOTES = [
-  {text:'千里の道も一歩から。',author:'老子'},
-  {text:'努力は必ず報われる。もし報われない努力があるならば、それはまだ努力と呼べない。',author:'王貞治'},
-  {text:'今日できることを明日に延ばすな。',author:'ベンジャミン・フランクリン'},
-  {text:'人生は10%が何が起きるかで、90%がそれにどう反応するかだ。',author:'チャールズ・スウィンドル'},
-  {text:'失敗しないためのコツは、もっと多く挑戦することだ。',author:'トーマス・エジソン'},
-  {text:'夢を見ることができれば、それは実現できる。',author:'ウォルト・ディズニー'},
-  {text:'継続は力なり。',author:'ことわざ'},
-  {text:'自分が変われば、相手も変わる。相手を変えたければ、まず自分から。',author:'中村天風'},
-  {text:'困難は鍛錬の機会であり、苦労は成長の種だ。',author:'吉田松陰'},
-  {text:'やる前から諦めるのが一番の失敗だ。',author:'本田宗一郎'},
-  {text:'勉強は裏切らない。',author:'ことわざ'},
-  {text:'小さな積み重ねが、大きな結果を生む。',author:'ことわざ'},
-  {text:'今日の自分は昨日の自分より少し賢い。',author:'ことわざ'},
-  {text:'知識は最強の武器だ。',author:'ネルソン・マンデラ'},
-  {text:'天才とは1%のひらめきと99%の努力だ。',author:'トーマス・エジソン'}
-];
-var currentQuoteIdx = -1;
-
-function showQuote(idx) {
-  currentQuoteIdx = (idx !== undefined && idx >= 0) ? idx : Math.floor(Math.random()*QUOTES.length);
-  var q = QUOTES[currentQuoteIdx];
-  var tEl = document.getElementById('quote-text');
-  var aEl = document.getElementById('quote-author');
-  if (tEl) { tEl.textContent = q.text; }
-  if (aEl) { aEl.textContent = '— '+q.author; }
-}
-
-function initQuote() {
-  var day = new Date().getDate() + new Date().getMonth()*31;
-  showQuote(day % QUOTES.length);
-  var btn = document.getElementById('quote-refresh-btn');
-  if (btn) { btn.addEventListener('click', function(){
-    haptic(15); showQuote((currentQuoteIdx+1)%QUOTES.length);
-  }); }
-}
 
 // ── 時間割編集 ──
 function loadCustomTimetable() {
