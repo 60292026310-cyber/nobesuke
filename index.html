@@ -2127,6 +2127,9 @@ mark.search-hl {
           <select class="grade-filter-sel" id="grade-filter-sel">
             <option value="all">全教科</option>
           </select>
+          <select class="grade-filter-sel" id="grade-exam-filter-sel">
+            <option value="all">全テスト</option>
+          </select>
         </div>
         <div class="grade-chart-wrap">
           <canvas id="grade-chart"></canvas>
@@ -4367,9 +4370,14 @@ function renderGradeTable(){
   var avgRow=document.getElementById('grade-avg-row');
   if(!wrap){return;}
   var grades=loadGrades();
-  var filterSel=document.getElementById('grade-filter-sel');
-  var filter=filterSel?filterSel.value:'all';
-  var filtered=filter==='all'?grades:grades.filter(function(g){return g.subject===filter;});
+  var filterSel     = document.getElementById('grade-filter-sel');
+  var examFilterSel = document.getElementById('grade-exam-filter-sel');
+  var filter     = filterSel     ? filterSel.value     : 'all';
+  var examFilter = examFilterSel ? examFilterSel.value : 'all';
+  var filtered = grades.filter(function(g){
+    return (filter==='all' || g.subject===filter) &&
+           (examFilter==='all' || g.exam===examFilter);
+  });
   if(filtered.length===0){wrap.innerHTML='<p class="grade-empty">まだ成績が記録されていません</p>';if(avgRow){avgRow.innerHTML='';}return;}
   var sorted=filtered.slice().sort(function(a,b){return b.date.localeCompare(a.date);});
   var html='<table class="grade-table"><thead><tr><th>教科</th><th>テスト</th><th>得点</th><th>日付</th><th></th></tr></thead><tbody>';
@@ -4393,9 +4401,14 @@ function renderGradeTable(){
 function renderGradeChart(){
   var canvas=document.getElementById('grade-chart');if(!canvas){return;}
   var grades=loadGrades();
-  var filterSel=document.getElementById('grade-filter-sel');
-  var filter=filterSel?filterSel.value:'all';
-  var filtered=filter==='all'?grades:grades.filter(function(g){return g.subject===filter;});
+  var filterSel     = document.getElementById('grade-filter-sel');
+  var examFilterSel = document.getElementById('grade-exam-filter-sel');
+  var filter     = filterSel     ? filterSel.value     : 'all';
+  var examFilter = examFilterSel ? examFilterSel.value : 'all';
+  var filtered = grades.filter(function(g){
+    return (filter==='all' || g.subject===filter) &&
+           (examFilter==='all' || g.exam===examFilter);
+  });
   if(gradeChartInstance){gradeChartInstance.destroy();gradeChartInstance=null;}
   if(filtered.length===0){return;}
   var sorted=filtered.slice().sort(function(a,b){return a.date.localeCompare(b.date);});
@@ -4411,12 +4424,24 @@ function renderGradeChart(){
 }
 
 function updateGradeFilter(){
-  var sel=document.getElementById('grade-filter-sel');if(!sel){return;}
-  var grades=loadGrades();var subjects=['all'];
-  grades.forEach(function(g){if(subjects.indexOf(g.subject)===-1){subjects.push(g.subject);}});
-  var cur=sel.value;sel.innerHTML='<option value="all">全教科</option>';
-  subjects.slice(1).forEach(function(s){var opt=document.createElement('option');opt.value=s;opt.textContent=s;if(s===cur){opt.selected=true;}sel.appendChild(opt);});
-  if(subjects.indexOf(cur)===-1){sel.value='all';}
+  // 教科フィルター
+  var sel=document.getElementById('grade-filter-sel');
+  if(sel){
+    var grades=loadGrades();var subjects=['all'];
+    grades.forEach(function(g){if(subjects.indexOf(g.subject)===-1){subjects.push(g.subject);}});
+    var cur=sel.value;sel.innerHTML='<option value="all">全教科</option>';
+    subjects.slice(1).forEach(function(s){var opt=document.createElement('option');opt.value=s;opt.textContent=s;if(s===cur){opt.selected=true;}sel.appendChild(opt);});
+    if(subjects.indexOf(cur)===-1){sel.value='all';}
+  }
+  // テスト名フィルター
+  var examSel=document.getElementById('grade-exam-filter-sel');
+  if(examSel){
+    var grades2=loadGrades();var exams=['all'];
+    grades2.forEach(function(g){if(exams.indexOf(g.exam)===-1){exams.push(g.exam);}});
+    var curExam=examSel.value;examSel.innerHTML='<option value="all">全テスト</option>';
+    exams.slice(1).forEach(function(e){var opt=document.createElement('option');opt.value=e;opt.textContent=e;if(e===curExam){opt.selected=true;}examSel.appendChild(opt);});
+    if(exams.indexOf(curExam)===-1){examSel.value='all';}
+  }
 }
 
 function initGrade(){
@@ -4427,6 +4452,8 @@ function initGrade(){
   if(scoreInp){scoreInp.addEventListener('keydown',function(e){if(e.key==='Enter'){addGrade();}});}
   var filterSel=document.getElementById('grade-filter-sel');
   if(filterSel){filterSel.addEventListener('change',function(){renderGradeTable();renderGradeChart();});}
+  var examFilterSel=document.getElementById('grade-exam-filter-sel');
+  if(examFilterSel){examFilterSel.addEventListener('change',function(){renderGradeTable();renderGradeChart();});}
 }
 
 // -- ルーレット --
