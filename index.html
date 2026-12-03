@@ -1499,8 +1499,15 @@ mark.search-hl {
 /* ==============================
    タブ④ 設定
 ============================== */
-.settings-wrap { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
-@media (max-width: 700px) { .settings-wrap { grid-template-columns: 1fr; } }
+.settings-wrap { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+@media (min-width: 701px) {
+  .settings-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+}
 .settings-box {
   background: var(--surface); border-radius: 14px;
   padding: 12px 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.07);
@@ -2171,7 +2178,7 @@ mark.search-hl {
     <div class="settings-wrap">
 
       <!-- ストリーク＆称号カード -->
-      <div class="streak-card" id="streak-card">
+      <div class="streak-card" id="streak-card" style="grid-column:1/-1;">
 
         <!-- 経験値・レベル表示 -->
         <div class="xp-card" id="xp-card" style="margin-bottom:4px;">
@@ -2210,14 +2217,14 @@ mark.search-hl {
       </div>
 
       <!-- 称号一覧 -->
-      <div class="settings-box">
+      <div class="settings-box" style="grid-column:1/-1;">
         <h2 class="col-title">🏅 称号コレクション</h2>
         <div id="titles-grid" class="titles-grid"></div>
         <p class="streak-reset-note">毎日持ち物チェックまたはタイマー完了でストリーク継続！</p>
       </div>
 
       <!-- デイリーミッション -->
-      <div class="settings-box">
+      <div class="settings-box" style="grid-column:1/-1;">
         <h2 class="col-title">🎯 デイリーミッション</h2>
         <div id="mission-list" class="mission-list"></div>
         <p class="mission-reset-note" id="mission-reset-note"></p>
@@ -2272,7 +2279,7 @@ mark.search-hl {
       </div>
 
       <!-- アプリ情報 -->
-      <div class="settings-box">
+      <div class="settings-box" style="grid-column:1/-1;">
         <h2 class="col-title">ℹ️ アプリ情報</h2>
         <ul class="info-list">
           <li>アプリ名：じかんわり</li>
@@ -2284,7 +2291,7 @@ mark.search-hl {
       </div>
 
       <!-- 週間レポート -->
-      <div class="weekly-report-card">
+      <div class="weekly-report-card" style="grid-column:1/-1;">
         <div class="report-header-row">
           <h2 class="col-title" style="margin-bottom:0;">📝 週間学習レポート</h2>
           <button class="report-gen-btn" id="report-gen-btn">📊 今週のレポートを作成</button>
@@ -2295,7 +2302,7 @@ mark.search-hl {
       </div>
 
       <!-- 学習カレンダー -->
-      <div class="settings-box">
+      <div class="settings-box" style="grid-column:1/-1;">
         <h2 class="col-title">📅 学習カレンダー</h2>
         <div class="study-calendar-wrap">
           <div class="cal-nav">
@@ -2318,7 +2325,7 @@ mark.search-hl {
       </div>
 
       <!-- データバックアップ -->
-      <div class="settings-box">
+      <div class="settings-box" style="grid-column:1/-1;">
         <h2 class="col-title">💾 データのバックアップ</h2>
         <div class="backup-btns">
           <button class="backup-btn" id="backup-export-btn">
